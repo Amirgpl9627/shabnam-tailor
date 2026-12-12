@@ -148,9 +148,10 @@ function submitAppointment() {
     document.getElementById("recDateTime").innerText = date + " at " + time;
     document.getElementById("recNote").innerText = note;
     var waText = "Hello Shabnam Tailor, New Appointment:%0A*Booking ID:* " + bookingId + "%0A*Name:* " + name + "%0A*Mobile:* " + phone + "%0A*Service:* " + service + " (" + pieces + " Piece)%0A*Date & Time:* " + date + " at " + time + "%0A*Note:* " + note;
-    document.getElementById("waConfirmLink").href = "https://wa.me" + waText;
-    document.getElementById("bookingReceipt").style.display = "block";
-}
+    var waUrl = "https://wa.me/919627336422?text=" + waText;
+document.getElementById("waConfirmLink").href = waUrl;
+document.getElementById("bookingReceipt").style.display = "block";
+window.open(waUrl, "_blank");
 </script>
 </body>
 </html>
